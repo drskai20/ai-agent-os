@@ -6,7 +6,7 @@ Status: waiting for your yes. No app code has been written.
 
 | # | The brief says | What I found | What I propose |
 |---|---|---|---|
-| 1 | Members plug in the AIs they already pay for | Apps like this normally connect with an API key, which is billed apart from a chat subscription. Anthropic is reported to bar subscription logins in other apps. OpenAI offers plan usage only to open source partners and approved clients. | Version 1 uses API keys. Say so on the Connections page. Look at OpenAI plan sign in later. |
+| 1 | Members plug in the AIs they already pay for | Apps like this normally connect with an API key, which is billed apart from a chat subscription. Anthropic is reported to bar subscription logins in other apps. OpenAI offers plan usage only to open source partners and approved clients. | Version 1 uses API keys. Say so on the Connections page. Look at OpenAI plan sign in later. Gemini text models have a free API tier, but Google uses that data to improve its products. |
 | 2 | Grok Bot is an engine | Grok Bot is xAI's own agent product. I found no public API for it in what I read. | Label the adapter "Grok" and call the xAI API. |
 | 3 | Skool webhooks for new, cancelling, declined, churned, with signatures | Skool's help pages show a Zapier plugin on the Pro plan only, with new paid member and membership questions. No cancel, decline or churn event, and no signatures. A third party page says Skool sends no webhooks at all. | Build our own signed event intake. Feed "new member" from Zapier. Mark cancel and decline by hand in Admin. Find churn with a member list import and the two miss rule. |
 | 4 | Host on Vercel | Vercel's terms limit the free Hobby plan to personal or non commercial use. A members community that charges is commercial. | Cloudflare Workers free plan (see section 6). |
@@ -66,7 +66,7 @@ Every outside service sits behind a small interface with a fake. Tests never cal
 
 ## 4. Data model
 
-All ids are text, all times are numbers, foreign keys on. Every member table carries member_id with forced row level security. The app connects as a database role that cannot bypass it.
+members holds email, role, status, access ends at and misses. All ids are text, all times are numbers, foreign keys on. Every member table carries member_id with forced row level security. The app connects as a database role that cannot bypass it.
 
 | Group | Tables |
 |---|---|
