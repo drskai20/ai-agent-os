@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f3fb; --bg-glow: #e4ddff; --tile: rgb(255 255 255 / 0.72); --line: rgb(40 30 90 / 0.12);
+  --text: #17142b; --muted: #55507a;
+  --primary: #6d3fe0; --on-primary: #ffffff; --new: #b81d72; --waiting: #a24d00; --error: #c01d28;
+  --connected: #1a8f47;
+  --shadow: 0 10px 30px rgb(40 20 100 / 0.10);
+  color-scheme: light;
+}
+.dark {
+  --bg: #0d0b1a; --bg-glow: #241a4d; --tile: rgb(255 255 255 / 0.05); --line: rgb(255 255 255 / 0.11);
+  --text: #f1effc; --muted: #b0abcf;
+  --primary: #a98bff; --on-primary: #17102f; --new: #ff7bc0; --waiting: #ffab5c; --error: #ff7b81;
+  --connected: #44d17d;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  background: radial-gradient(1000px 600px at 15% -10%, var(--bg-glow), transparent 70%), var(--bg);
+  background-attachment: fixed;
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+@layer base { a { color: inherit; } }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@layer components {
+  .tile { background: var(--tile); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); backdrop-filter: blur(14px); padding: 1.25rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 12px; padding: .7rem 1.1rem; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--tile); color: var(--text); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .muted { color: var(--muted); }
+  .waiting { color: var(--waiting); }
+  .stat { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,17 @@
+# Milestone 1: skeleton, themes, database, gates
+.gitignore
+.githooks/**
+.scope
+.secretlint*
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+*.config.{ts,mjs}
+tsconfig.json
+src/**
+scripts/**
+tests/**
+drizzle/**
+README.md
+PLAN.md
+SCORECARD.md
