@@ -25,4 +25,12 @@ The secret scan uses secretlint (MIT) instead of gitleaks, so it installs with p
 
 - Sign in does nothing yet. The Hub is open and holds no data.
 - No AI engine is connected.
-- Nothing has been deployed. The speed test on Cloudflare has not run.
+- Nothing has been deployed.
+
+## Cloudflare check
+
+`pnpm cf:local` runs the app in Cloudflare's runtime on your laptop. All three pages load there.
+
+- Next.js is held at 16.4.6. With 16.5.0 every page failed in that runtime.
+- The database does not run on Cloudflare yet. Hosted data will use Neon, from milestone 2.
+- The 10 ms CPU limit is NOT tested. That needs a real preview deploy and your yes.

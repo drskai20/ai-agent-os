@@ -12,6 +12,7 @@ src/**
 scripts/**
 tests/**
 drizzle/**
+wrangler.jsonc
 README.md
 PLAN.md
 SCORECARD.md
